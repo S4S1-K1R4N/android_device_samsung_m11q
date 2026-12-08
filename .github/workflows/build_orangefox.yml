@@ -39,15 +39,12 @@ jobs:
 
       - name: Sync OrangeFox Manifest (fox_12.1)
         run: |
-          mkdir -p ~/fox_12.1
-          cd ~/fox_12.1
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
           git config --global color.ui false
-          curl https://storage.googleapis.com/git-repo-downloads/repo > /tmp/repo
-          chmod a+x /tmp/repo
-          /tmp/repo init --depth=1 -u https://gitlab.com/OrangeFox/manifest.git -b fox_12.1
-          /tmp/repo sync -j$(nproc --all) --no-clone-bundle --no-tags --optimized-fetch --prune
+          git clone https://gitlab.com/OrangeFox/sync.git ~/orangefox_sync
+          cd ~/orangefox_sync
+          ./orangefox_sync.sh --branch 12.1 --path ~/fox_12.1
 
       - name: Copy Device Tree & Clone Kernel
         run: |
