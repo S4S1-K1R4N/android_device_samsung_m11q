@@ -2,6 +2,7 @@ export FOX_MAINTAINER_PATCH_VERSION="1"
 export FOX_BUILD_TYPE="Unofficial"
 export OF_MAINTAINER="sasi"
 export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
+export OF_FORCE_PREBUILT_KERNEL=1
 
 # Screen & Punch-hole notch settings for Galaxy M11 (720x1560)
 export OF_SCREEN_H=1560

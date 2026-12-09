@@ -58,6 +58,25 @@ jobs:
           mkdir -p ~/fox_12.1/kernel/samsung
           git clone --depth=1 https://github.com/${{ github.repository_owner }}/android_kernel_samsung_m11q.git ~/fox_12.1/kernel/samsung/m11q
 
+      - name: Build Kernel
+        run: |
+          cd ~/fox_12.1/kernel/samsung/m11q
+          export ARCH=arm64
+          export SUBARCH=arm64
+          CLANG_DIR=$(ls -d ~/fox_12.1/prebuilts/clang/host/linux-x86/clang-* | head -n 1)
+          GCC_DIR=~/fox_12.1/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9
+          export PATH="$CLANG_DIR/bin:$GCC_DIR/bin:$PATH"
+          make O=out ARCH=arm64 m11q_eur_open_defconfig
+          make -j$(nproc --all) O=out ARCH=arm64 \
+            CC=clang \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            CROSS_COMPILE=aarch64-linux-android- \
+            DTC_EXT=$(pwd)/tools/dtc \
+            CONFIG_BUILD_ARM64_DT_OVERLAY=y
+          mkdir -p ~/fox_12.1/device/samsung/m11q/prebuilt
+          cp out/arch/arm64/boot/Image.gz-dtb ~/fox_12.1/device/samsung/m11q/prebuilt/Image.gz-dtb 2>/dev/null || \
+            cp out/arch/arm64/boot/Image ~/fox_12.1/device/samsung/m11q/prebuilt/Image.gz-dtb
+
       - name: Build OrangeFox Recovery
         shell: bash
         run: |
