@@ -4,11 +4,12 @@ export OF_MAINTAINER="sasi"
 export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 export OF_FORCE_PREBUILT_KERNEL=1
 
-# Screen & Punch-hole notch settings for Galaxy M11 (720x1560)
+# Screen & Punch-hole notch settings for Galaxy M11 (720x1560, top-left punch-hole)
 export OF_SCREEN_H=1560
 export OF_STATUS_H=80
-export OF_STATUS_INDENT_LEFT=48
+export OF_STATUS_INDENT_LEFT=115
 export OF_STATUS_INDENT_RIGHT=48
+export OF_CLOCK_POS=1
 export OF_HIDE_NOTCH=0
 
 # OrangeFox features
