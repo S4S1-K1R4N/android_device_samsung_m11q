@@ -46,7 +46,11 @@ jobs:
           git config --global color.ui false
           git clone https://gitlab.com/OrangeFox/sync.git ~/orangefox_sync
           cd ~/orangefox_sync
-          ./orangefox_sync.sh --branch 12.1 --path ~/fox_12.1
+          for i in 1 2 3; do
+            ./orangefox_sync.sh --branch 12.1 --path ~/fox_12.1 && break
+            echo "Sync attempt $i failed (transient network/503), retrying in 15s..."
+            sleep 15
+          done
 
       - name: Copy Device Tree & Clone Kernel
         run: |
